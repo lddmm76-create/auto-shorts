@@ -9,7 +9,7 @@ description: >
   access.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   based_on:
     - https://github.com/akillness/jeo-skills
     - https://github.com/social-media-skills/video-editing-skill
@@ -38,6 +38,27 @@ Use these defaults unless the user explicitly changes them.
 2. **Existing footage editing:** use local FFmpeg for trim, concat, crop, subtitles, audio normalization and export. For talking-head recordings, use the upstream Video Editing Skill for transcription, pause removal and cut planning.
 3. **Text-led motion graphics:** use Remotion only when it materially helps. Before using it commercially, check the current Remotion licence for the user's organisation. The upstream Remotion Shorts template documents that its bundled fonts do not support Korean/CJK; do not use its stock template unchanged for Korean text. Either patch and verify a Korean font implementation first, or use FFmpeg subtitle rendering instead.
 4. **Do not promise full automation where a step requires a human account login, paid API, source footage, voice service or platform approval.**
+
+## Image-to-video is a separate generation stage
+
+Never describe FFmpeg pan/zoom (Ken Burns) as animating a person. FFmpeg only edits/composites existing footage. For real subject motion, use a video-generation model with a reference image.
+
+Current Higgsfield connector routes verified on 2026-11-29:
+- Grok Imagine Video 1.5 Lite (\`grok_video_v15_lite\`): accepts a \`start_image\`; a 5-second, 720p, 9:16 estimate returned 5 credits.
+- Minimax Hailuo 2.3 (\`minimax_hailuo\`): accepts a \`start_image\`; a 6-second, 768 estimate returned 6 credits.
+- Seedance 2.5 (\`seedance_2_5\`): accepts image references in omni-reference mode; a 5-second, 720p, 9:16 estimate returned 35 credits.
+- The connected workspace balance at that check was 10 credits. These are account/time-specific estimates, not permanent prices. Re-estimate before every generation.
+- One free Genjutsu motion-transfer generation was shown, but it requires both target image(s) and exactly one driving/source video. Do not represent it as free photo-only animation.
+
+For a cost-controlled first test, prefer a single 5-second 720p image-to-video shot with a current quote, but only after explicit user approval. Never silently spend credits. If the user asks for a completely free path, do not fall back to a paid model.
+
+Image-to-video prompt rules:
+- Preserve the supplied image's identity, face, hairstyle, clothing, skin tone and background.
+- Specify one or two concrete physical actions with a visible start and end state.
+- Describe subject movement separately from camera movement.
+- Avoid face morphing, extra fingers, sudden zooms, jump cuts, text and invented logos.
+- Use a 5–6 second shot first; inspect the result before creating more shots.
+- Confirm the job is completed and inspect the actual video before reporting success.
 
 ## Production workflow
 
